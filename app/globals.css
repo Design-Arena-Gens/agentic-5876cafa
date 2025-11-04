@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  font-family: "Share Tech Mono", "Consolas", "SFMono-Regular", monospace;
+  background: #010608;
+  color: #b6e7f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #010608;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, rgba(5, 20, 26, 0.5), rgba(1, 6, 8, 0.95));
+}
+
+.page__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(13, 34, 42, 0.2) 0%, rgba(1, 6, 8, 0) 50%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 2px, transparent 2px, transparent 6px);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+.vent-game {
+  position: relative;
+  width: min(960px, 90vw);
+  height: min(720px, 90vh);
+  border: 2px solid rgba(30, 90, 110, 0.6);
+  box-shadow: 0 0 24px rgba(0, 120, 140, 0.25);
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+
+.vent-game__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: contrast(1.1) saturate(0.9);
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hud__text {
+  background: rgba(2, 14, 18, 0.7);
+  padding: 12px 16px;
+  border-left: 3px solid #47ffe7;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #e7feff;
+  text-shadow: 0 0 18px rgba(71, 255, 231, 0.4);
+}
+
+.hud__stats {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: rgba(180, 226, 240, 0.86);
+  text-transform: uppercase;
+}
+
+.hud__status {
+  color: #6eff9c;
+}
+
+.hud__status--bad {
+  color: #ff5d6e;
+}
+
+.hud__hint {
+  align-self: center;
+  margin-top: auto;
+  padding: 10px 16px;
+  background: rgba(1, 4, 6, 0.7);
+  border: 1px solid rgba(72, 163, 179, 0.3);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(196, 246, 255, 0.9);
+}
